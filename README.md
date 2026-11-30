@@ -32,3 +32,10 @@ counts) to support fast eviction without a full scan.
 The window reports statistics over however many elements have been pushed so
 far. It does not wait until the window is full. If you need to distinguish a
 partially filled window, check `count` against `size`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
